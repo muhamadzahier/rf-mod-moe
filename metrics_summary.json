@@ -1,0 +1,343 @@
+{
+  "param_count": 236850,
+  "baseline_raw_2ch": {
+    "param_count": 182706,
+    "epochs": 10,
+    "acc_all": 0.629,
+    "acc_high": 0.9145333333333333,
+    "macro_f1_high": 0.909369513686355
+  },
+  "fp32": {
+    "acc_all": 0.6319666666666667,
+    "macro_f1_all": 0.659176442355218,
+    "acc_high": 0.9272,
+    "precision_high": 0.9466843931567933,
+    "recall_high": 0.9271999999999998,
+    "macro_f1_high": 0.9219064246264257,
+    "size_mb": 1.009978,
+    "latency_ms": 0.8131295599999552,
+    "samples_per_sec": 1229.816316110873
+  },
+  "int8": {
+    "acc_all": 0.6319666666666667,
+    "macro_f1_all": 0.6591611886599499,
+    "acc_high": 0.9272,
+    "precision_high": 0.9465462926054589,
+    "recall_high": 0.9271999999999998,
+    "macro_f1_high": 0.9219609700042719,
+    "size_mb": 0.401748,
+    "latency_ms": 0.9095815300001201,
+    "samples_per_sec": 1099.406668910557
+  },
+  "open_set": {
+    "threshold_90th": 0.776741087436676,
+    "known_test_high_mean": 0.571357250213623,
+    "known_test_high_alert_rate": 0.1008,
+    "hidden_qam64_all_mean": 0.824364960193634,
+    "hidden_qam64_all_alert_rate": 0.3217,
+    "hidden_qam64_high_mean": 0.7177048325538635,
+    "hidden_qam64_high_alert_rate": 0.0296
+  },
+  "snr_curve": [
+    {
+      "snr": -20,
+      "fp32_acc": 0.10333333333333333,
+      "int8_acc": 0.10333333333333333
+    },
+    {
+      "snr": -18,
+      "fp32_acc": 0.09933333333333333,
+      "int8_acc": 0.09933333333333333
+    },
+    {
+      "snr": -16,
+      "fp32_acc": 0.10266666666666667,
+      "int8_acc": 0.102
+    },
+    {
+      "snr": -14,
+      "fp32_acc": 0.10533333333333333,
+      "int8_acc": 0.10466666666666667
+    },
+    {
+      "snr": -12,
+      "fp32_acc": 0.128,
+      "int8_acc": 0.12533333333333332
+    },
+    {
+      "snr": -10,
+      "fp32_acc": 0.24066666666666667,
+      "int8_acc": 0.24133333333333334
+    },
+    {
+      "snr": -8,
+      "fp32_acc": 0.406,
+      "int8_acc": 0.4046666666666667
+    },
+    {
+      "snr": -6,
+      "fp32_acc": 0.6006666666666667,
+      "int8_acc": 0.6033333333333334
+    },
+    {
+      "snr": -4,
+      "fp32_acc": 0.74,
+      "int8_acc": 0.7406666666666667
+    },
+    {
+      "snr": -2,
+      "fp32_acc": 0.8413333333333334,
+      "int8_acc": 0.8426666666666667
+    },
+    {
+      "snr": 0,
+      "fp32_acc": 0.91,
+      "int8_acc": 0.9093333333333333
+    },
+    {
+      "snr": 2,
+      "fp32_acc": 0.9193333333333333,
+      "int8_acc": 0.9193333333333333
+    },
+    {
+      "snr": 4,
+      "fp32_acc": 0.9346666666666666,
+      "int8_acc": 0.9346666666666666
+    },
+    {
+      "snr": 6,
+      "fp32_acc": 0.9293333333333333,
+      "int8_acc": 0.9286666666666666
+    },
+    {
+      "snr": 8,
+      "fp32_acc": 0.9273333333333333,
+      "int8_acc": 0.9286666666666666
+    },
+    {
+      "snr": 10,
+      "fp32_acc": 0.9366666666666666,
+      "int8_acc": 0.9366666666666666
+    },
+    {
+      "snr": 12,
+      "fp32_acc": 0.9333333333333333,
+      "int8_acc": 0.9326666666666666
+    },
+    {
+      "snr": 14,
+      "fp32_acc": 0.9246666666666666,
+      "int8_acc": 0.9246666666666666
+    },
+    {
+      "snr": 16,
+      "fp32_acc": 0.926,
+      "int8_acc": 0.9266666666666666
+    },
+    {
+      "snr": 18,
+      "fp32_acc": 0.9306666666666666,
+      "int8_acc": 0.9306666666666666
+    }
+  ],
+  "edge_test_results": [
+    {
+      "id": "01",
+      "true": "8PSK (12 dB)",
+      "pred": "8PSK",
+      "conf": 0.9554,
+      "score": 0.7613,
+      "threshold": 0.7767,
+      "alert": "Normal"
+    },
+    {
+      "id": "02",
+      "true": "8PSK (0 dB)",
+      "pred": "8PSK",
+      "conf": 0.9669,
+      "score": 0.7047,
+      "threshold": 0.7767,
+      "alert": "Normal"
+    },
+    {
+      "id": "03",
+      "true": "AM-DSB (12 dB)",
+      "pred": "AM-DSB",
+      "conf": 0.569,
+      "score": 0.0183,
+      "threshold": 0.7767,
+      "alert": "Normal"
+    },
+    {
+      "id": "04",
+      "true": "AM-DSB (0 dB)",
+      "pred": "AM-DSB",
+      "conf": 0.6304,
+      "score": 0.1688,
+      "threshold": 0.7767,
+      "alert": "Normal"
+    },
+    {
+      "id": "05",
+      "true": "AM-SSB (12 dB)",
+      "pred": "AM-SSB",
+      "conf": 0.1703,
+      "score": 1.2878,
+      "threshold": 0.7767,
+      "alert": "ANOMALY ALERT"
+    },
+    {
+      "id": "06",
+      "true": "AM-SSB (0 dB)",
+      "pred": "AM-SSB",
+      "conf": 0.3404,
+      "score": 0.7725,
+      "threshold": 0.7767,
+      "alert": "Normal"
+    },
+    {
+      "id": "07",
+      "true": "BPSK (12 dB)",
+      "pred": "BPSK",
+      "conf": 0.9645,
+      "score": 0.7336,
+      "threshold": 0.7767,
+      "alert": "Normal"
+    },
+    {
+      "id": "08",
+      "true": "BPSK (0 dB)",
+      "pred": "BPSK",
+      "conf": 0.963,
+      "score": 0.7945,
+      "threshold": 0.7767,
+      "alert": "ANOMALY ALERT"
+    },
+    {
+      "id": "09",
+      "true": "CPFSK (12 dB)",
+      "pred": "CPFSK",
+      "conf": 0.9439,
+      "score": 0.7513,
+      "threshold": 0.7767,
+      "alert": "Normal"
+    },
+    {
+      "id": "10",
+      "true": "CPFSK (0 dB)",
+      "pred": "CPFSK",
+      "conf": 0.931,
+      "score": 0.7549,
+      "threshold": 0.7767,
+      "alert": "Normal"
+    },
+    {
+      "id": "11",
+      "true": "GFSK (12 dB)",
+      "pred": "GFSK",
+      "conf": 0.9576,
+      "score": 0.3265,
+      "threshold": 0.7767,
+      "alert": "Normal"
+    },
+    {
+      "id": "12",
+      "true": "GFSK (0 dB)",
+      "pred": "GFSK",
+      "conf": 0.9695,
+      "score": 0.3127,
+      "threshold": 0.7767,
+      "alert": "Normal"
+    },
+    {
+      "id": "13",
+      "true": "PAM4 (12 dB)",
+      "pred": "PAM4",
+      "conf": 0.9664,
+      "score": 0.7469,
+      "threshold": 0.7767,
+      "alert": "Normal"
+    },
+    {
+      "id": "14",
+      "true": "PAM4 (0 dB)",
+      "pred": "PAM4",
+      "conf": 0.9517,
+      "score": 0.7256,
+      "threshold": 0.7767,
+      "alert": "Normal"
+    },
+    {
+      "id": "15",
+      "true": "QPSK (12 dB)",
+      "pred": "QPSK",
+      "conf": 0.9446,
+      "score": 0.6582,
+      "threshold": 0.7767,
+      "alert": "Normal"
+    },
+    {
+      "id": "16",
+      "true": "QPSK (0 dB)",
+      "pred": "AM-SSB",
+      "conf": 0.2797,
+      "score": 0.7818,
+      "threshold": 0.7767,
+      "alert": "ANOMALY ALERT"
+    },
+    {
+      "id": "17",
+      "true": "QAM16 (12 dB)",
+      "pred": "QAM16",
+      "conf": 0.9528,
+      "score": 0.7107,
+      "threshold": 0.7767,
+      "alert": "Normal"
+    },
+    {
+      "id": "18",
+      "true": "QAM16 (0 dB)",
+      "pred": "QAM16",
+      "conf": 0.9584,
+      "score": 0.7532,
+      "threshold": 0.7767,
+      "alert": "Normal"
+    },
+    {
+      "id": "19",
+      "true": "WBFM (12 dB)",
+      "pred": "AM-DSB",
+      "conf": 0.5679,
+      "score": 0.016,
+      "threshold": 0.7767,
+      "alert": "Normal"
+    },
+    {
+      "id": "20",
+      "true": "WBFM (0 dB)",
+      "pred": "AM-DSB",
+      "conf": 0.6463,
+      "score": 0.2164,
+      "threshold": 0.7767,
+      "alert": "Normal"
+    },
+    {
+      "id": "21",
+      "true": "Hidden QAM64 (12 dB)",
+      "pred": "QAM16",
+      "conf": 0.954,
+      "score": 0.7545,
+      "threshold": 0.7767,
+      "alert": "Normal"
+    },
+    {
+      "id": "22",
+      "true": "Hidden QAM64 (6 dB)",
+      "pred": "QAM16",
+      "conf": 0.9525,
+      "score": 0.7288,
+      "threshold": 0.7767,
+      "alert": "Normal"
+    }
+  ]
+}

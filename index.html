@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RF Modulation Test</title>
+  <link rel="icon" href="data:," />
+  <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web/dist/ort.min.js"></script>
+  <script src="./samples.js"></script>
+  <style>
+    body {
+      background: white;
+      color: black;
+      font-family: Arial, sans-serif;
+      max-width: 900px;
+      margin: 20px auto;
+      padding: 10px;
+    }
+    h2, h3 {
+      margin: 6px 0;
+    }
+    p {
+      margin: 4px 0;
+    }
+    .note {
+      font-size: 13px;
+    }
+    button, select, input[type="text"] {
+      background: white;
+      color: black;
+      border: 1px solid black;
+      padding: 6px 10px;
+      margin: 3px 3px 3px 0;
+      cursor: pointer;
+    }
+    input[type="text"] {
+      cursor: text;
+    }
+    button:hover {
+      background: #eeeeee;
+    }
+    .row {
+      margin: 8px 0;
+    }
+    .box {
+      border-top: 1px solid black;
+      margin-top: 14px;
+      padding-top: 10px;
+    }
+    .canvasRow {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin: 10px 0;
+    }
+    @media (max-width: 720px) {
+      .canvasRow {
+        grid-template-columns: 1fr;
+      }
+    }
+    .canvasCol p {
+      font-size: 13px;
+      font-weight: bold;
+      margin-bottom: 4px;
+    }
+    .chartCanvas {
+      width: 100%;
+      height: 220px;
+      border: 1px solid black;
+      display: block;
+      background: white;
+      box-sizing: border-box;
+    }
+    #runsChartCanvas {
+      width: 100%;
+      height: 180px;
+      border: 1px solid black;
+      display: block;
+      background: white;
+      box-sizing: border-box;
+    }
+    .infoRow {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    @media (max-width: 640px) {
+      .infoRow {
+        grid-template-columns: 1fr;
+      }
+    }
+    .sliderGrid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin: 8px 0;
+    }
+    @media (max-width: 720px) {
+      .sliderGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    .sliderCard {
+      border: 1px solid black;
+      padding: 6px 8px;
+      font-size: 12px;
+    }
+    .sliderCard label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 4px;
+    }
+    .sliderCard input[type="range"] {
+      width: 100%;
+      margin: 0;
+    }
+    .probRow {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      margin: 4px 0;
+    }
+    .probName {
+      width: 68px;
+    }
+    .probBarWrap {
+      flex: 1;
+      height: 12px;
+      border: 1px solid black;
+      background: white;
+    }
+    .probBarFill {
+      height: 100%;
+      background: black;
+    }
+    .probPct {
+      width: 52px;
+      text-align: right;
+    }
+    .alertBadge {
+      display: inline-block;
+      padding: 2px 6px;
+      border: 1px solid black;
+      font-weight: bold;
+      font-size: 13px;
+    }
+    .alertBadge.anomaly {
+      background: black;
+      color: white;
+    }
+    textarea {
+      width: 100%;
+      box-sizing: border-box;
+      border: 1px solid black;
+      font-family: monospace;
+      font-size: 12px;
+      padding: 6px;
+      margin: 4px 0;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 13px;
+    }
+    th, td {
+      border: 1px solid black;
+      padding: 4px 6px;
+      text-align: left;
+    }
+    tbody tr {
+      cursor: pointer;
+    }
+    tbody tr:hover {
+      background: #eeeeee;
+    }
+  </style>
+</head>
+<body>
+  <h2>RF Modulation Test</h2>
+  <p class="note">Runs the static INT8 ONNX model locally in the browser with RadioML 2016.10a samples or freshly generated signals</p>
+  <p id="statusText">Loading model</p>
+
+  <div class="box">
+    <div class="row">
+      <label for="sampleSelect"><strong>Real sample:</strong></label>
+      <select id="sampleSelect"></select>
+      <button id="randomRealBtn" type="button">Random real sample</button>
+      <button id="randomSynthBtn" type="button">Randomize synthetic signal</button>
+    </div>
+    <div class="row" id="presetButtons"></div>
+  </div>
+
+  <div class="box">
+    <h3>Channel Controls</h3>
+    <div class="sliderGrid">
+      <div class="sliderCard">
+        <label for="awgnSlider">Added noise: <span id="awgnVal">0.00</span></label>
+        <input id="awgnSlider" type="range" min="0" max="1.5" step="0.05" value="0" />
+      </div>
+      <div class="sliderCard">
+        <label for="cfoSlider">Freq offset: <span id="cfoVal">0.000</span></label>
+        <input id="cfoSlider" type="range" min="-0.05" max="0.05" step="0.002" value="0" />
+      </div>
+      <div class="sliderCard">
+        <label for="phaseSlider">Phase deg: <span id="phaseVal">0</span></label>
+        <input id="phaseSlider" type="range" min="-180" max="180" step="5" value="0" />
+      </div>
+      <div class="sliderCard">
+        <label for="jammerSlider">Burst jammer: <span id="jammerVal">0.0</span></label>
+        <input id="jammerSlider" type="range" min="0" max="4.0" step="0.2" value="0" />
+      </div>
+    </div>
+    <button id="resetChannelBtn" type="button">Reset channel</button>
+  </div>
+
+  <div class="box">
+    <div class="canvasRow">
+      <div class="canvasCol">
+        <p>IQ Constellation</p>
+        <canvas id="constellationCanvas" class="chartCanvas" width="280" height="220"></canvas>
+      </div>
+      <div class="canvasCol">
+        <p>Waveform and Attention</p>
+        <canvas id="waveformCanvas" class="chartCanvas" width="280" height="220"></canvas>
+      </div>
+      <div class="canvasCol">
+        <p>FFT Spectrum (dB)</p>
+        <canvas id="fftCanvas" class="chartCanvas" width="280" height="220"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="box">
+    <div class="infoRow">
+      <div>
+        <h3>Prediction</h3>
+        <p><strong>Source:</strong> <span id="trueLabel">-</span></p>
+        <p><strong>Prediction:</strong> <span id="predLabel">-</span></p>
+        <p><strong>Confidence:</strong> <span id="predConf">-</span></p>
+        <p><strong>Reconstruction error:</strong> <span id="reconErr">-</span></p>
+        <p><strong>Anomaly score:</strong> <span id="anomalyScore">-</span></p>
+        <p><strong>Threshold:</strong> <span id="thresholdVal">-</span></p>
+        <p><strong>Status:</strong> <span id="alertStatus" class="alertBadge">-</span></p>
+      </div>
+      <div>
+        <h3>Top 3 Classes</h3>
+        <div id="top3Container"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="box">
+    <h3>Load Own Data</h3>
+    <p class="note">Paste 256 comma separated numbers (128 I then 128 Q) or load a CSV with 128 I,Q rows</p>
+    <textarea id="iqPasteInput" rows="3" placeholder="Paste 256 comma separated numbers here"></textarea>
+    <div class="row">
+      <button id="loadPasteBtn" type="button">Load pasted IQ</button>
+      <input id="csvFileInput" type="file" accept=".csv,.txt" />
+    </div>
+  </div>
+
+  <div class="box">
+    <h3>Saved Runs</h3>
+    <div class="row">
+      <input id="runLabelInput" type="text" placeholder="Run label" />
+      <button id="saveRunBtn" type="button">Save to table</button>
+      <button id="runAllBtn" type="button">Run all samples</button>
+      <button id="clearTableBtn" type="button">Clear table</button>
+      <button id="exportCsvBtn" type="button">Export CSV</button>
+    </div>
+    <canvas id="runsChartCanvas" width="880" height="180"></canvas>
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Label</th>
+          <th>Source</th>
+          <th>Pred</th>
+          <th>Conf</th>
+          <th>Recon Err</th>
+          <th>Score</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="runsTableBody"></tbody>
+    </table>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
